@@ -1,0 +1,28 @@
+<!Doctype html>
+<html xmlns:th="https://www.thymeleaf.org/">
+
+    <header>
+        <meta charset="UTF-8">
+        <title>student registration Form</title>
+    </header>
+
+    <body>
+        <h3>student registration Form</h3>
+        <form th:action="@{/processStudentForm}" th:object="${attributeName_student}" method="post">
+
+            <!-- -->
+            <!-- First name: <input type="text" th:field="*{firstName}"/> -->
+            First name: <input type="text" th:field="${attributeName_student.firstName}"/>
+            <br><br>
+
+            Last name: <input type="text" th:field="*{lastName}"/>
+            <!-- Last name: <input type="text" th:field="${attributeName_student.lastName}"/> -->
+            <br><br>
+
+            <input type="submit" value="submit"/>
+
+        </form>
+
+    </body>
+
+</html>
