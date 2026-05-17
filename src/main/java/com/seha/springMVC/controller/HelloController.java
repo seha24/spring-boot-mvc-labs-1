@@ -3,27 +3,27 @@ package com.seha.springMVC.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class HelloController {
 
     // controller method: show initial HTML form
+    //--- @RequestMapping(path = "showForm", method = RequestMethod.GET)
     @GetMapping("/showForm")
     public String showForm(){
         return "hello-form";
     }
 
     // controller method: process the HTML form
-    @GetMapping("/processForm")
+    @RequestMapping("/processForm")
     public String processForm(){
         return "hello";
     }
 
 
     // controller method: read HTML form data and add data to the model using @RequestParam annotation
-    @GetMapping("/processFormVersion3")
+    @PostMapping("/processFormVersion3")
     public String processFormVersion3(@RequestParam("studentName") String parameter1, Model model){
 
         //convert to uppercase
@@ -41,7 +41,7 @@ public class HelloController {
 
 /*
     // controller method: read HTML form data and add data to the model
-    @GetMapping("/processFormVersion2")
+    @RequestMapping("/processFormVersion2")
     public String processFormVersion2(HttpServletRequest request, Model model){
 
         //read request parameter from the HTML Form
