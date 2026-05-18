@@ -37,6 +37,7 @@
 
     <br><br>
             Favorite programming language:
+            <!--
             <input type="radio"
                    th:field="${attributeName_student.favoriteLanguage}"
                    th:value="TypeScript">TypeScript</input>
@@ -49,9 +50,14 @@
                    th:field="${attributeName_student.favoriteLanguage}"
                    th:value="Mojo"
                    th:text="Mojo"/>
+            -->
+
+            <input type="radio" th:each="tempFavoriteLang : ${attributeName_favoriteLanguagesList}"
+            th:field="${attributeName_student.favoriteLanguage}"
+            th:value="${tempFavoriteLang}"
+            th:text="${tempFavoriteLang}"/>
 
     <br><br>
-
             <input type="submit" value="submit"/>
 
         </form>

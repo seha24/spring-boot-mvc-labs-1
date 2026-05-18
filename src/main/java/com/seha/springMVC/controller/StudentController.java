@@ -17,6 +17,9 @@ public class StudentController {
     @Value("${countries}")
     List<String> countries1;
 
+    @Value("${languages}")
+    List<String> languages1;
+
     @GetMapping("/showStudentForm")
     public String showStudentForm(Model model){
 
@@ -29,6 +32,9 @@ public class StudentController {
 
         //add the list of countries1 to the model
         model.addAttribute("attributeName_countriesList", countries1);
+
+        //add the list of languages1 to the model
+        model.addAttribute("attributeName_favoriteLanguagesList", languages1);
 
         return "student-form";
     }
