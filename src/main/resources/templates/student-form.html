@@ -10,15 +10,14 @@
         <h3>student registration Form</h3>
         <form th:action="@{/processStudentForm}" th:object="${attributeName_student}" method="post">
 
-
             <!-- First name: <input type="text" th:field="*{firstName}"/> -->
             First name: <input type="text" th:field="${attributeName_student.firstName}"/>
-    <br><br>
 
+    <br><br>
             Last name: <input type="text" th:field="*{lastName}"/>
             <!-- Last name: <input type="text" th:field="${attributeName_student.lastName}"/> -->
-    <br><br>
 
+    <br><br>
             Country:
             <select  th:field="*{country}">
                 <!--
@@ -56,6 +55,21 @@
             th:field="${attributeName_student.favoriteLanguage}"
             th:value="${tempFavoriteLang}"
             th:text="${tempFavoriteLang}"/>
+
+    <br><br>
+            Favorite operating systems:
+            <input type="checkbox"
+                   th:field="${attributeName_student.favoriteSystems}"
+                   th:value="Linux">Linux</input>
+
+            <input type="checkbox"
+                   th:field="*{favoriteSystems}"
+                   th:value="macOS">macOS</input>
+
+            <input type="checkbox"
+                   th:field="${attributeName_student.favoriteSystems}"
+                   th:value="'Microsoft Windows'"
+                   th:text="'Microsoft Windows'"/>
 
     <br><br>
             <input type="submit" value="submit"/>

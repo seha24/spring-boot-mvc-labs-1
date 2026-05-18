@@ -1,19 +1,23 @@
 package com.seha.springMVC.model;
 
+import java.util.List;
+
 public class Student {
 
     private String firstName;
     private String lastName;
     private String country;
     private String favoriteLanguage;
+    private List<String> favoriteSystems;
 
     public Student() {}
 
-    public Student(String firstName, String lastName, String country, String favoriteLanguage) {
+    public Student(String firstName, String lastName, String country, String favoriteLanguage, List<String> favoriteSystems) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.country = country;
         this.favoriteLanguage = favoriteLanguage;
+        this.favoriteSystems = favoriteSystems;
     }
 
     public String getFirstName() {
@@ -48,6 +52,14 @@ public class Student {
         this.favoriteLanguage = favoriteLanguage;
     }
 
+    public List<String> getFavoriteSystems() {
+        return favoriteSystems;
+    }
+
+    public void setFavoriteSystems(List<String> favoriteSystems) {
+        this.favoriteSystems = favoriteSystems;
+    }
+
     @Override
     public String toString() {
         return "Student{" +
@@ -55,6 +67,7 @@ public class Student {
                 ", lastName='" + lastName + '\'' +
                 ", country='" + country + '\'' +
                 ", favoriteLanguage='" + favoriteLanguage + '\'' +
+                ", favoriteSystems=" + favoriteSystems +
                 '}';
     }
 }

@@ -19,6 +19,18 @@
         student favorite programming language is:
             <span th:text="${attributeName_student.favoriteLanguage}"></span>
 
+    <br><br>
+        <!--
+        student favorite operating systems:
+            <span th:text="${attributeName_student.favoriteSystems}"></span>
+        -->
+        student favorite operating systems:
+            <ul>
+                <li
+                        th:each="favoriteSystemItem : ${attributeName_student.favoriteSystems}"
+                        th:text="${favoriteSystemItem}">
+                </li>
+            </ul>
 
     </body>
 
