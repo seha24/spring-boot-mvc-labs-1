@@ -57,6 +57,7 @@
             th:text="${tempFavoriteLang}"/>
 
     <br><br>
+            <!--
             Favorite operating systems:
             <input type="checkbox"
                    th:field="${attributeName_student.favoriteSystems}"
@@ -70,6 +71,12 @@
                    th:field="${attributeName_student.favoriteSystems}"
                    th:value="'Microsoft Windows'"
                    th:text="'Microsoft Windows'"/>
+            -->
+
+            <input type="checkbox" th:each="tempFavoriteOS : ${attributeName_favoriteSystemsList}"
+                   th:field="${attributeName_student.favoriteSystems}"
+                   th:value="${tempFavoriteOS}"
+                   th:text="${tempFavoriteOS}"/>
 
     <br><br>
             <input type="submit" value="submit"/>
