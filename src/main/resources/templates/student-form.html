@@ -21,10 +21,21 @@
 
             Country:
             <select  th:field="*{country}">
+
+                <!--
                 <option th:value="Spain">Spain</option>
                 <option th:value="Portugal">Portugal</option>
                 <option th:value="England">England</option>
                 <option th:value="Germany">Germany</option>
+                -->
+
+                <option
+                    th:each="tempCountry : ${attributeName_countriesList}"
+                    th:value="${tempCountry}"
+                    th:text="${tempCountry}">
+                </option>
+
+
             </select>
             <br><br>
 
