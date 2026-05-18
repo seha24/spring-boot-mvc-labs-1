@@ -16,7 +16,7 @@ public class StudentController {
 
         //create a Student object
         Student student1 = new Student();
-        //Student student1 = new Student("Edward","Teach");
+        //Student student1 = new Student("Edward","Teach","England");
 
         //add the student object to the model as a value with an attribute name
         model.addAttribute("attributeName_student",student1);
@@ -30,11 +30,11 @@ public class StudentController {
         //log input data
         System.out.println("Form submitted:\t" + aStudent);
 
+        //to uppercase
+        aStudent.setFirstName(aStudent.getFirstName().toUpperCase());
+        aStudent.setLastName(aStudent.getLastName().toUpperCase());
+
         return "student-confirmation";
     }
-
-
-
-
 
 }
